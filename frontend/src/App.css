@@ -182,3 +182,75 @@
     border-right-color: var(--border);
   }
 }
+
+
+
+
+
+
+
+/* Min linje kode */
+
+header {
+  padding: 1.5rem;
+}
+
+nav {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 1.5rem;
+}
+
+nav a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+.hero {
+  min-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  padding: 1rem;
+}
+
+.hero p {
+  line-height: 1.5;
+}
+
+
+#graphicDesign {
+  padding: 3rem 1.5rem;
+}
+
+.project-card {
+  max-width: 32rem;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 0.75rem;
+}
+
+.project-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+
+
+
+
