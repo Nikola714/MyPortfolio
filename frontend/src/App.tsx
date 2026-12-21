@@ -2,6 +2,38 @@
 import './App.css'
 
 function App() {
+  
+
+  const projects = [
+    {
+      title: "My web",
+      description: "Web....",
+      image: "../img/graphicDesign/cancer1.png",
+      category: "webDevelopment",
+    },
+    {
+      title: "My 3D",
+      description: "3D",
+      image: "../img/graphicDesign/cancer1.png",
+      category: "3d",
+    },        
+    {
+      title: "Graphics created for an article about cancer",
+      description: "A brief description of what the project does.",
+      image: "../img/graphicDesign/cancer1.png",
+      category: "graphicDesign",
+    },  
+    {
+      title: "App paper prototype",
+      description: "Paper prototype for digital support for reminders and structure in the daily lives of elderly people.",
+      image: "../img/graphicDesign/app-paper-prototype-1.jpg",
+      video: "../video/app-paper-prototype.mp4",
+      category: "other",
+    },
+
+];
+
+
 
   return (
     <>
@@ -26,15 +58,102 @@ function App() {
         {/* <h3><a href='#navbar'>Look at navbar to see my procjets (All or relevant projects for you)</a></h3> */}
       </section>
 
-      <section id="graphicDesign">
-          <article className="project-card">
-            <h3>Grafikk laget for artikkel om kreft</h3>
-            <img className='prosjectImg' src="../graphicDesign/kreft1.png" alt="Skjermbilde av prosjektet" />
-            <p>En kort beskrivelse av hva prosjektet gjør.</p>
 
-            <a href="https://din-prosjektadresse.no"  target="_blank"  rel="noopener noreferrer"> Se prosjektet</a>
-          </article>
+      <section id="webDevelopment">
+          {projects.filter((project) => project.category === "webDevelopment").map((project) =>  (
+            //Aricle
+            <article className="project-card" key={project.title}>
+
+              {/* Project image */}
+              <img src={project.image} alt={project.title} />
+
+              {/* If test to check and shows Project viedo */}
+              {project.video && (
+                <video  src={project.video} controls />
+              )}
+
+              {/* Project title */}
+              <h3>{project.title}</h3>
+
+              {/* Project description */}
+              <p>{project.description}</p>
+            </article>
+          ))}
+
       </section>
+
+      <section id="3d">
+          {projects.filter((project) => project.category === "3d").map((project) =>  (
+            //Aricle
+            <article className="project-card" key={project.title}>
+
+              {/* Project image */}
+              <img src={project.image} alt={project.title} />
+
+              {/* If test to check and shows Project viedo */}
+              {project.video && (
+                <video  src={project.video} controls />
+              )}
+
+              {/* Project title */}
+              <h3>{project.title}</h3>
+
+              {/* Project description */}
+              <p>{project.description}</p>
+            </article>
+          ))}
+
+      </section>
+
+
+      <section id="graphicDesign">
+          {projects.filter((project) => project.category === "graphicDesign").map((project) =>  (
+            //Aricle
+            <article className="project-card" key={project.title}>
+
+              {/* Project image */}
+              <img src={project.image} alt={project.title} />
+
+              {/* If test to check and shows Project viedo */}
+              {project.video && (
+                <video  src={project.video} controls />
+              )}
+
+              {/* Project title */}
+              <h3>{project.title}</h3>
+
+              {/* Project description */}
+              <p>{project.description}</p>
+            </article>
+          ))}
+
+      </section>
+
+
+      <section id="other">
+          {projects.filter((project) => project.category === "other").map((project) =>  (
+            //Aricle
+            <article className="project-card" key={project.title}>
+
+              {/* Project image */}
+              <img src={project.image} alt={project.title} />
+
+              {/* If test to check and shows Project viedo */}
+              {project.video && (
+                <video  src={project.video} controls />
+              )}
+
+              {/* Project title */}
+              <h3>{project.title}</h3>
+
+              {/* Project description */}
+              <p>{project.description}</p>
+            </article>
+          ))}
+
+      </section>
+
+
 
       <section id="about">
         <h2>Om meg</h2>
