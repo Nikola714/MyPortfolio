@@ -231,12 +231,10 @@ nav a:hover {
 }
 
 
-#graphicDesign {
-  padding: 3rem 1.5rem;
-}
+
 
 .project-card {
-  max-width: 32rem;
+  max-width: 900px;
   margin: 1.5rem auto;
   padding: 1rem;
   border: 1px solid #ddd;
@@ -245,12 +243,20 @@ nav a:hover {
 
 .project-card img {
   display: block;
-  width: 100%;
+  width: 400px;
   height: auto;
   border-radius: 0.5rem;
 }
 
+.project-card video{
+  display: block;
+  width: 800px;
+  height: auto;
+  border-radius: 0.5rem;
+}
 
-
+.project-card a{
+  color: #000000;  
+}
 
 
