@@ -1,114 +1,23 @@
+import { Route, Routes } from "react-router-dom";
+import { Layout } from "./components/Layout";
+import { About } from "./pages/About";
+import { GraphicDesign } from "./pages/GraphicDesign";
+import { Home } from "./pages/Home";
+import { Other } from "./pages/Other";
+import { ThreeD } from "./pages/ThreeD";
+import { WebDevelopment } from "./pages/WebDevelopment";
 
-import './App.css'
-import { ProjectCard, type Project } from './components/ProjectCard';
-
-function App() {
-  
-
-  const projects: Project[] = [
-    {
-      title: "My web",
-      description: "Web....",
-      image: "../img/graphicDesign/cancer1.png",
-      category: "webDevelopment",
-      url: "https://www.google.no/index.html",
-    },
-    {
-      title: "My 3D",
-      description: "3D",
-      image: "../img/graphicDesign/cancer1.png",
-      category: "3d",
-      url: "https://www.google.no/index.html",
-    },        
-    {
-      title: "Graphics created for an article about cancer",
-      description: "A brief description of what the project does.",
-      image: "../img/graphicDesign/cancer1.png",
-      category: "graphicDesign",
-      url: "https://www.google.no/index.html",
-    },  
-    {
-      title: "App paper prototype",
-      description: "Paper prototype for digital support for reminders and structure in the daily lives of elderly people.",
-      image: "../img/graphicDesign/app-paper-prototype-1.jpg",
-      video: "../video/app-paper-prototype.mp4",
-      category: "other",
-      url: "https://www.google.no/index.html",
-    },
-
-];
-
-
-
+export default function App() {
   return (
-    <>
-    <header>
-      <nav id='navbar'>
-        <a href="#home">Home</a>
-        <a href="#webDevelopment">Web Development</a>
-        <a href="#3d">3D</a>
-        <a href="#graphicDesign">Graphic Design</a>
-        <a href="#other">Other</a>
-        <a href="#about">My picture - About me</a> {/*my picture with link to component/page with note about me */}
-      </nav>
-    </header>
-      <section id='home' className="hero">
-        <h1>Weclome to my portfolio</h1>
-        <div>Animation</div>
-        <p>Hi. Welcome to my portfolfio. I will show you what i have made. </p>
-        <div>My Img
-          <p>Click on the image to see information about me</p>
-        </div>
-          <h3>Look at navbar to see my procjets (All or relevant projects for you)</h3>
-        {/* <h3><a href='#navbar'>Look at navbar to see my procjets (All or relevant projects for you)</a></h3> */}
-      </section>
-
-
-      <section id="webDevelopment">
-          {projects.filter((project) => project.category === "webDevelopment").map((project) =>  (
-            //Aricle
-            <ProjectCard key={project.title} project={project} />
-          ))}
-
-      </section>
-
-      <section id="3d">
-          {projects.filter((project) => project.category === "3d").map((project) =>  (
-            //Aricle
-            <ProjectCard key={project.title} project={project} />
-          ))}
-      </section>
-
-
-      <section id="graphicDesign">
-          {projects.filter((project) => project.category === "graphicDesign").map((project) =>  (
-            //Aricle
-            <ProjectCard key={project.title} project={project} />
-          ))}
-      </section>
-
-      <section id="other">
-          {projects.filter((project) => project.category === "other").map((project) =>  (
-            //Aricle
-            <ProjectCard key={project.title} project={project} />
-          ))}
-      </section>
-
-
-
-      <section id="about">
-        <h2>Om meg</h2>
-        {/* <h2><a href="#about">Om meg</a></h2> */}
-        <p>Skriv en kort introduksjon om deg selv og hva du liker å lage.</p>
-      </section>
-
-      <footer>
-        <a href="mailto:din.epost@example.com">Kontakt meg</a>
-      </footer>
-
-      
-    </>
-  )
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="web-development" element={<WebDevelopment />} />
+        <Route path="3d" element={<ThreeD />} />
+        <Route path="graphic-design" element={<GraphicDesign />} />
+        <Route path="other" element={<Other />} />
+        <Route path="about" element={<About />} />
+      </Route>
+    </Routes>
+  );
 }
-
-export default App
