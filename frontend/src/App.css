@@ -241,14 +241,14 @@ nav a:hover {
   border-radius: 0.75rem;
 }
 
-.project-card img {
+.project-card-img {
   display: block;
   width: 400px;
   height: auto;
   border-radius: 0.5rem;
 }
 
-.project-card video{
+.project-card-video{
   display: block;
   width: 800px;
   height: auto;

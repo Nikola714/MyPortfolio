@@ -16,12 +16,12 @@ return (
   <article className="project-card">
     {/* show project image if then exist */}
     {project.image && (
-    <img src={project.image} alt={project.title} />
+    <img src={project.image} alt={project.title} className="project-card-img" />
     )}
 
     {/* show project video if then exist */}
     {project.video && (
-    <video src={project.video} controls />
+    <video src={project.video} controls className="project-card-video" />
     )}
 
     {/* project title */}
