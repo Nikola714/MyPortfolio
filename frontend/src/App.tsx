@@ -1,10 +1,11 @@
 
 import './App.css'
+import { ProjectCard, type Project } from './components/ProjectCard';
 
 function App() {
   
 
-  const projects = [
+  const projects: Project[] = [
     {
       title: "My web",
       description: "Web....",
@@ -66,34 +67,7 @@ function App() {
       <section id="webDevelopment">
           {projects.filter((project) => project.category === "webDevelopment").map((project) =>  (
             //Aricle
-            <article className="project-card" key={project.title}>
-
-              {/* Project image */}
-              <img src={project.image} alt={project.title} />
-
-              {/* If test to check and shows Project viedo */}
-              {project.video && (
-                <video  src={project.video} controls />
-              )}
-
-              {/* Project title */}
-              <h3>{project.title}</h3>
-
-              {/* Project description */}
-              <p>{project.description}</p>
-
-              {/* URL to prosject */}
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open project
-                </a>
-              )}
-              
-            </article>
+            <ProjectCard key={project.title} project={project} />
           ))}
 
       </section>
@@ -101,105 +75,23 @@ function App() {
       <section id="3d">
           {projects.filter((project) => project.category === "3d").map((project) =>  (
             //Aricle
-            <article className="project-card" key={project.title}>
-
-              {/* Project image */}
-              <img src={project.image} alt={project.title} />
-
-              {/* If test to check and shows Project viedo */}
-              {project.video && (
-                <video  src={project.video} controls />
-              )}
-
-              {/* Project title */}
-              <h3>{project.title}</h3>
-
-              {/* Project description */}
-              <p>{project.description}</p>
-
-              {/* URL to prosject */}
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open project
-                </a>
-              )}
-            </article>
+            <ProjectCard key={project.title} project={project} />
           ))}
-
       </section>
 
 
       <section id="graphicDesign">
           {projects.filter((project) => project.category === "graphicDesign").map((project) =>  (
             //Aricle
-            <article className="project-card" key={project.title}>
-
-              {/* Project image */}
-              <img src={project.image} alt={project.title} />
-
-              {/* If test to check and shows Project viedo */}
-              {project.video && (
-                <video  src={project.video} controls />
-              )}
-
-              {/* Project title */}
-              <h3>{project.title}</h3>
-
-              {/* Project description */}
-              <p>{project.description}</p>
-
-              {/* URL to prosject */}
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open project
-                </a>
-              )}
-            </article>
+            <ProjectCard key={project.title} project={project} />
           ))}
-
       </section>
-
 
       <section id="other">
           {projects.filter((project) => project.category === "other").map((project) =>  (
             //Aricle
-            <article className="project-card" key={project.title}>
-
-              {/* Project image */}
-              <img src={project.image} alt={project.title} />
-
-              {/* If test to check and shows Project viedo */}
-              {project.video && (
-                <video  src={project.video} controls />
-              )}
-
-              {/* Project title */}
-              <h3>{project.title}</h3>
-
-              {/* Project description */}
-              <p>{project.description}</p>
-
-              {/* URL to prosject */}
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open project
-                </a>
-              )}
-            </article>
+            <ProjectCard key={project.title} project={project} />
           ))}
-
       </section>
 
 
